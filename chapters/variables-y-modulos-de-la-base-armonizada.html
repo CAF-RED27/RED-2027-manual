@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Variables y módulos de la base armonizada – Manual metodológico RED27</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/consideraciones-metodologicas-de-armonizacion.html" rel="next">
+<link href="../chapters/universo-de-analisis.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0370317ddea838e79422391c2b21b9b9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/logo-caf.png" alt="CAF — Banco de Desarrollo de América Latina y el Caribe" class="navbar-logo light-content">
+    <img src="../images/logo-caf.png" alt="CAF — Banco de Desarrollo de América Latina y el Caribe" class="navbar-logo dark-content">
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/variables-y-modulos-de-la-base-armonizada.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables y módulos de la base armonizada</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/codigos-de-pais.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Códigos de país</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/universo-de-analisis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Universo de análisis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/variables-y-modulos-de-la-base-armonizada.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables y módulos de la base armonizada</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/consideraciones-metodologicas-de-armonizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Consideraciones metodológicas de armonización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/anexo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Anexo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/referencias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables y módulos de la base armonizada</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Los Cuadros 4 a 14 presentan las variables armonizadas de la base de datos, organizadas en once módulos temáticos: identificación, demografía, etnicidad, discapacidad, educación, mercado laboral, protección social, características de la empresa o unidad productiva, ocupación y actividad económica, ingresos laborales e informalidad.</p>
+<p>Cada módulo reúne variables de una dimensión específica y presenta su codificación y definición. La disponibilidad efectiva depende de la encuesta. Los cuadros del Anexo documentan las correspondencias y la cobertura por módulo; la inclusión de un país en el conjunto de 20 no implica que todas las variables puedan construirse para ese país.</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 4. Módulo de identificación</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">iid_hogar</code></td>
+<td>Identificador único</td>
+<td>Identificador del hogar construido con las variables originales de la encuesta.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">Iid_individual</code></td>
+<td>Identificador único</td>
+<td>Identificador de la persona, construido con el identificador del hogar y el orden del integrante.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Los identificadores son únicos dentro de la base y su ámbito de construcción. Al combinar países, encuestas o períodos se deben conservar esas claves para evitar colisiones.</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 5. Módulo de demografía</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">parentesco</code></td>
+<td>1=Jefe/a; 2=Cónyuge; 3=Hijo/a; 4=Padre/madre/suegro/a; 5=Otro pariente; 6=No pariente</td>
+<td>Relación con el/la jefe/a del hogar.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">mujer</code></td>
+<td>0=Hombre; 1=Mujer</td>
+<td>Indicador binario de sexo.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">nacimiento</code></td>
+<td>Año</td>
+<td>Año de nacimiento.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">edad</code></td>
+<td>Continua, 0–108</td>
+<td>Edad en años cumplidos; rango consignado en el diccionario.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">edad_grp</code></td>
+<td>1=15–24; 2=25–49; 3=50 o más</td>
+<td>Grupo de edad. Valor perdido para menores de 15 años.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">hijo</code></td>
+<td>0=No; 1=Sí</td>
+<td>Identifica a los hijos/as del jefe/a del hogar.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">hijo_menor12</code></td>
+<td>0=No; 1=Sí</td>
+<td>Identifica a los hijos/as del jefe/a que tienen menos de 12 años.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">nro_hijos12</code></td>
+<td>0 o más</td>
+<td>Número de hijos/as menores de 12 años del jefe/a presentes en el hogar.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">hijos_cat12</code></td>
+<td>0 = No tiene hijos menores de 12 años en el hogar<br>1 = Tiene un hijo menor de 12 años en el hogar<br>2 = Tiene dos hijos menores de 12 años en el hogar<br>3 = Tiene tres o más hijos menores de 12 años en el hogar</td>
+<td>Cantidad de hijos en el hogar</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Nota: EPA: edad conserva el límite inferior de grupos de edad publicados, incluido el grupo abierto de 65 años o más; no es una edad exacta. La información laboral empieza a los 16 años. CPS: 80 identifica 80-84 años y 85 identifica 85 años o más; el año de nacimiento derivado no identifica una fecha exacta para esas edades agrupadas.</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 6. Módulo de etnicidad</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">etnia_3</code></td>
+<td>1=Indígena; 2=Afrodescendiente; 3=Resto</td>
+<td>Clasificación mínima regional.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">etnia_5</code></td>
+<td>1=Indígena; 2=Afro; 3=Mestizo/mixed; 4=Blanco; 5=Otro</td>
+<td>Clasificación ampliada cuando la encuesta permite distinguir los grupos.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 7. Módulo de discapacidad</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Descripción</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">dis_visual</code></td>
+<td>Discapacidad visual</td>
+<td>Dificultad permanente para ver, aun utilizando lentes correctivos.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">dis_auditiva</code></td>
+<td>Discapacidad auditiva</td>
+<td>Dificultad permanente para oír, aun utilizando dispositivos auditivos.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">dis_caminar</code></td>
+<td>Discapacidad motriz</td>
+<td>Dificultad para caminar, desplazarse o subir escaleras.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">dis_concent</code></td>
+<td>Discapacidad cognitiva</td>
+<td>Dificultad para recordar, concentrarse o comprender información.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">dis_cuidado</code></td>
+<td>Discapacidad de autocuidado</td>
+<td>Dificultad para realizar actividades básicas de cuidado personal.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">dis_leng</code></td>
+<td>Discapacidad de comunicación</td>
+<td>Dificultad para comunicarse o hacerse entender por otras personas.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">discapacidad</code></td>
+<td>Discapacidad en algunas de las dimensiones</td>
+<td>Dificultad severa/imposible en al menos una dimensión disponible</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 8. Módulo de educación</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">cine</code></td>
+<td>0 = Educacion inicial<br>1 = Primaria<br>2 = Secundaria Baja<br>3 = Secundaria Alta<br>5 = Terciaria<br>6 = Licenciatura<br>7 = Maestria<br>8 = Doctorado</td>
+<td>Nivel educativo más alto alcanzado por la persona, clasificado según la Clasificación Internacional Normalizada de la Educación (CINE 2011) de la UNESCO. Las categorías se armonizan para garantizar la comparabilidad entre países.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">cine_estado</code></td>
+<td>0 = Educación inicial incompleta<br>1 = Educación inicial completa<br>2 = Primaria incompleta<br>3 = Primaria completa<br>4 = Secundaria baja incompleta<br>5 = Secundaria baja completa<br>6 = Secundaria alta incompleta<br>7 = Secundaria alta completa<br>8 = Terciaria corta incompleta<br>9 = Terciaria corta completa<br>10 = Licenciatura incompleta<br>11 = Licenciatura completa<br>12 = Maestría incompleta<br>13 = Maestría completa<br>14 = Doctorado incompleto<br>15 = Doctorado completo</td>
+<td>Nivel educativo más alto completo o incompleto por la persona, clasificado según la Clasificación Internacional Normalizada de la Educación (CINE 2011) de la UNESCO. Las categorías se armonizan para garantizar la comparabilidad entre países.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">nivel_educ</code></td>
+<td>0 = Educación inicial<br>1 = Primaria<br>2 = Secundaria baja<br>3 = Secundaria alta<br>4 = Terciaria corta y Licenciatura<br>5 = Posgrado</td>
+<td>Agrupación del nivel educativo más alto alcanzado por la persona, construida a partir de la Clasificación Internacional Normalizada de la Educación (CINE 2011) para facilitar el análisis comparativo entre países.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">nivel_educ2</code></td>
+<td>1=Primaria (CINE 0–1)<br>2=Secundaria Baja (CINE 2)<br>3=Secundaria Alta (CINE 3)<br>4=Terciaria (CINE 5–8)</td>
+<td>Agrupación del nivel educativo más alto alcanzado por la persona, construida a partir de la Clasificación Internacional Normalizada de la Educación (CINE 2011) para facilitar el análisis comparativo entre países.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">anios_educ</code></td>
+<td>Continua, 0–25</td>
+<td>Años de educación formal completados, estimados según nivel y último grado/año aprobado.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">asiste_educ</code></td>
+<td>0=No; 1=Sí</td>
+<td>Asistencia actual a una institución educativa.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">campo_estudio</code></td>
+<td>1 a 10; Cuadro 21</td>
+<td>Campo de educación y formación armonizado con ISCED-F 2013; cobertura específica en el Cuadro A.4.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 9. Módulo de mercado laboral</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">ocupado</code></td>
+<td>0=No; 1=Sí</td>
+<td>Indicador de ocupación.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">desocupado</code></td>
+<td>0=No; 1=Sí</td>
+<td>Indicador de desocupación.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">pea</code></td>
+<td>0=No; 1=Sí</td>
+<td>Pertenencia a la población económicamente activa.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">pei</code></td>
+<td>0=No; 1=Sí</td>
+<td>Pertenencia a la población económicamente inactiva.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">mas_de_una_ocupacion</code></td>
+<td>0=No; 1=Sí</td>
+<td>Identifica si la persona ocupada tiene un empleo adicional al principal.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">ocupacion_secundaria</code></td>
+<td>0=No; 1=Sí</td>
+<td>Identifica si la persona ocupada tiene dos ocupaciones</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">tipo_empleo</code></td>
+<td>1=Empleador; 2=Cuenta propia; 3=Asalariado; 4=Doméstico; 5=Familiar no remunerado</td>
+<td>Categoría ocupacional en el empleo principal.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">secins</code></td>
+<td>1=Público; 2=Privado; 3=Civil</td>
+<td>Sector institucional del empleo principal.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 10. Módulo de protección social</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Descripción</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">aporte_jubilacion</code></td>
+<td>Aporte previsional</td>
+<td>1=Sí; 0=No</td>
+<td>Cotización a un sistema de pensiones.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">seg_salud</code></td>
+<td>Seguro de salud</td>
+<td>1=Sí; 0=No</td>
+<td>Cobertura de salud.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">contrato</code></td>
+<td>Contrato laboral</td>
+<td>1=Sí; 0=No</td>
+<td>Existencia de contrato formal.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 11. Módulo de características de la empresa o unidad productiva</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Descripción</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">tamanio_empresa</code></td>
+<td>Tamaño de empresa</td>
+<td>1=Grande (51+); 2=Mediana (11–50); 3=Pequeña (6–10); 4=Microempresa (hasta 5)</td>
+<td>Número de trabajadores de la unidad productiva.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">emp_formal_fiscal</code></td>
+<td>Registro fiscal</td>
+<td>1=Sí; 0=No</td>
+<td>Registro ante autoridad tributaria.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">emp_contabilidad</code></td>
+<td>Contabilidad formal</td>
+<td>1=Sí; 0=No</td>
+<td>Lleva registros contables formales.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">emp_formal_legal</code></td>
+<td>Registro legal</td>
+<td>1=Sí; 0=No</td>
+<td>Posee personalidad jurídica o registro legal.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">nombre_empresa</code></td>
+<td>Nombre de empresa</td>
+<td>Texto</td>
+<td>Nombre declarado de la unidad económica.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 12. Módulo de ocupación y actividad económica</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación / detalle</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">isco08</code></td>
+<td>1 = Directores y gerentes<br>2 = Profesionales científicos e intelectuales<br>3 = Técnicos y profesionales de nivel medio<br>4 = Personal de apoyo administrativo<br>5 = Trabajadores de los servicios y vendedores de comercios y mercados<br>6 = Trabajadores calificados agropecuarios, forestales y pesqueros<br>7 = Oficiales, operarios y artesanos de artes mecánicas y de otros oficios<br>8 = Operadores de instalaciones y máquinas, y ensambladores<br>9 = Ocupaciones elementales<br>10 = Ocupaciones militares<br>99 = Otras ocupaciones / No especificadas</td>
+<td>Ocupación principal armonizada. El nivel conceptual es un dígito, aunque RED recodifica militares como 10 y utiliza 99 como residual.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">isco08_2d</code></td>
+<td>2 dígitos</td>
+<td>Subgrupos principales de ISCO-08.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">isco08_4d</code></td>
+<td>4 dígitos</td>
+<td>Grupos primarios de ISCO-08, cuando existe detalle suficiente.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">rama_actividad</code></td>
+<td>1 = Agricultura<br>2 = Minería<br>3 = Manufactura<br>4 = Gas, agua, electricidad<br>5 = Construcción<br>6 = Comercio, restaurantes y hoteles<br>7 = Transporte y comunicaciones<br>8 = Finanzas y servicios empresariales<br>9 = Servicios sociales y personales<br>10 = Gobierno</td>
+<td>Agregación analítica RED de la actividad principal de la unidad productiva.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">ciiu_4d</code></td>
+<td>4 dígitos</td>
+<td>Clase de actividad económica, CIIU Rev.&nbsp;4.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">ciiu_2d</code></td>
+<td>2 dígitos</td>
+<td>División de actividad económica, CIIU Rev.&nbsp;4.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">ciiu</code></td>
+<td>1 = Agricultura, ganadería, silvicultura y pesca<br>2 = Explotación de minas y canteras<br>3 = Industrias manufactureras<br>4 = Suministro de electricidad, gas, vapor y aire acondicionado<br>5 = Suministro de agua; alcantarillado, residuos y saneamiento<br>6 = Construcción<br>7 = Comercio; reparación de vehículos<br>8 = Transporte y almacenamiento<br>9 = Alojamiento y servicios de comidas<br>10 = Información y comunicaciones<br>11 = Actividades financieras y de seguros<br>12 = Actividades inmobiliarias<br>13 = Actividades profesionales, científicas y técnicas<br>14 = Actividades administrativas y servicios de apoyo<br>15 = Administración pública y defensa<br>16 = Enseñanza<br>17 = Salud humana y asistencia social<br>18 = Artes, entretenimiento y recreación<br>19 = Otras actividades de servicios<br>20 = Hogares como empleadores<br>21 = Organizaciones extraterritoriales<br>99 = No clasificable</td>
+<td>Nivel de sección CIIU.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 13. Módulo de ingresos laborales</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Descripción</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">ila_m</code></td>
+<td>Ingreso laboral mensual</td>
+<td>Continua</td>
+<td>Ingreso mensual monetario de la ocupación principal.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">hst</code></td>
+<td>Horas semanales trabajadas</td>
+<td>Continua</td>
+<td>Horas trabajadas en la última semana en la ocupación principal.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">salario_h</code></td>
+<td>Salario por hora</td>
+<td>Continua</td>
+<td>Ingreso mensual de referencia dividido por (hst × 4,33). Deben utilizarse horas positivas y un numerador coherente con la definición del ingreso.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Para construir los indicadores de informalidad laboral y empresarial del RED 2027 se utilizaron variables de la ocupación principal y de la unidad productiva.</p>
+<p>La informalidad laboral se identificó a partir de la falta de cobertura de la seguridad social contributiva. Para medir esa cobertura se utilizó <code class="red27-variable">aporte_jubilacion</code> en asalariados, trabajadores domésticos, cuentapropistas y empleadores. Los familiares no remunerados se clasificaron como trabajadores por cuenta propia informales.</p>
+<p>Para identificar la informalidad empresarial, la clasificación de base utilizó el registro ante la autoridad fiscal (presentado <code class="red27-variable">emp_formal_fiscal</code> en el Cuadro 11). La variante con sufijo regcont incorporó además la contabilidad completa (<code class="red27-variable">emp_contabilidad</code>). El Cuadro 11 también documenta el registro legal (presentado como <code class="red27-variable">emp_formal_legal</code>).</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 14. Módulo de informalidad</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Codificación</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="red27-variable">formalidad_RED</code></td>
+<td>1 a 8; Cuadro 15</td>
+<td>Clasificación de formales e informales RED. Distingue a asalariados informales según el registro fiscal o la forma jurídica de la unidad productiva.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">formalidad_RED_regcont</code></td>
+<td>1 a 8; Cuadro 15</td>
+<td>Variante que agrega la contabilidad al criterio de formalidad de la unidad productiva.</td>
+</tr>
+<tr class="odd">
+<td><code class="red27-variable">informal_total_RED</code></td>
+<td>0=Formal; 1=Informal</td>
+<td>Indicador derivado de <code class="red27-variable">formalidad_RED</code>: informales 1, 3, 5 y 7; formales 2, 4 y 6.</td>
+</tr>
+<tr class="even">
+<td><code class="red27-variable">informal_total_RED_regcont</code></td>
+<td>0=Formal; 1=Informal</td>
+<td>Misma regla binaria, aplicada a <code class="red27-variable">formalidad_RED_regcont</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-responsive">
+<table class="caption-top table">
+<caption>Cuadro 15. Categorías de <code class="red27-variable">formalidad_RED</code> y <code class="red27-variable">formalidad_RED_regcont</code></caption>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Categoría</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Asalariado extensivo: informal en firma informal</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Asalariado formal</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Asalariado intensivo: informal en firma formal</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Autoempleo formal</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Autoempleo informal</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Empleador formal</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Empleador informal</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Sector HOC agro</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Las categorías del Cuadro 15 sirven para construir los indicadores <code class="red27-variable">informal_total_RED</code> e <code class="red27-variable">informal_total_RED_regcont</code>. El denominador de cada indicador incluye únicamente a las personas clasificadas en las categorías 1 a 7. La categoría 8 (HOC agro) y los casos sin clasificación quedan fuera del denominador y conservan un valor faltante en el indicador correspondiente.</p>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/universo-de-analisis.html" class="pagination-link" aria-label="Universo de análisis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Universo de análisis</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/consideraciones-metodologicas-de-armonizacion.html" class="pagination-link" aria-label="Consideraciones metodológicas de armonización">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Consideraciones metodológicas de armonización</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
